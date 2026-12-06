@@ -1,0 +1,1 @@
+{"name":"wanus-kpi-board","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test *.test.mjs","build:auth":"esbuild cloud-sdk-entry.mjs --bundle --format=esm --platform=browser --target=es2022 --minify --outfile=vendor/supabase.mjs"},"dependencies":{"@supabase/supabase-js":"2.120.0"},"devDependencies":{"esbuild":"0.28.2"}}

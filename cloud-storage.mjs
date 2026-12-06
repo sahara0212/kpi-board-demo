@@ -1,0 +1,3 @@
+const dbReady=new Promise((resolve,reject)=>{const r=indexedDB.open('wanus-kpi-cloud-cache',1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+export async function getCache(key){const db=await dbReady;return new Promise((resolve,reject)=>{const r=db.transaction('state','readonly').objectStore('state').get(key);r.onsuccess=()=>resolve(r.result??null);r.onerror=()=>reject(r.error)})}
+export async function putCache(key,value){const db=await dbReady;return new Promise((resolve,reject)=>{const tx=db.transaction('state','readwrite');tx.objectStore('state').put(value,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}

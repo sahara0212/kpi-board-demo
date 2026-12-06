@@ -1,5 +1,5 @@
-import {calculateOutcome,actionEffects} from './outcome-core.mjs?v=20261206-multiscenario1';
-import {METRICS,CHANNELS,TARGET_NOTES,scenarioEffects,config,observations,project,series,target,targetOrigin,validate,monthValid} from './forecast-core.mjs?v=20261206-multiscenario1';
+import {calculateOutcome,actionEffects} from './outcome-core.mjs?v=20261206-cloud1';
+import {METRICS,CHANNELS,TARGET_NOTES,scenarioEffects,config,observations,project,series,target,targetOrigin,validate,monthValid} from './forecast-core.mjs?v=20261206-cloud1';
 const root=document.querySelector('#forecast-root'),panel=document.querySelector('#stage-forecast'),KEY='kpi-forecast-assumptions-v1',DETAILS='kpi-original-details-v1',esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=x=>x===null||!Number.isFinite(x)?'—':x.toLocaleString('ko-KR',{maximumFractionDigits:2}),now=()=>new Date().toISOString();
 let data={version:1,years:{}},year=2025,dept='전사',scenario='base',charts=[];
 let bridgeMetric='cmip';function model(){return {...data,actions:window.kpiCycle?.actions()||[]}}
@@ -12,7 +12,7 @@ function owner(m){return config(data,year,m.id).owner||m.dept}
 function related(m){const c=config(data,year,m.id);return Object.hasOwn(c,'issue')?c.issue:m.issue??null}
 function title(i){return text(issues[i]?.querySelector('.accordion-title'))}
 function message(s,error=false){document.querySelector('#forecast-status').textContent=s;document.querySelector('#forecast-status').className=error?'error':''}
-function save(change){const before=structuredClone(data);try{change();validate(data);localStorage.setItem(KEY,JSON.stringify(data));window.dispatchEvent(new Event('kpi-forecast-updated'));render();return true}catch(e){data=before;message('저장 실패: '+e.message,true);return false}}
+function save(change){const before=structuredClone(data);try{window.kpiCloud?.assertWritable();change();validate(data);localStorage.setItem(KEY,JSON.stringify(data));window.dispatchEvent(new CustomEvent('kpi-local-write',{detail:{key:KEY}}));window.dispatchEvent(new Event('kpi-forecast-updated'));render();return true}catch(e){data=before;message('저장 실패: '+e.message,true);return false}}
 function slot(id){data.years[year]??={};return data.years[year][id]??={}}
 function effective(p){return p[scenario]}
 function labels(){return {base:'기준',up:'개선',down:'악화'}}
