@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {compareTask} from './task-simulation-core.mjs';import {sampleOutcome} from './outcome-samples.mjs';
+const model=()=>({version:1,years:{},actions:['0-0','0-2','1-0','1-1','2-0','3-0'].map(id=>({id,dept:'검증 본부',...sampleOutcome(id)}))}),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+test('DM 112→120은 본부·전사에 동일한 7.2억원만 추가하며 원본 불변',()=>{const d=model(),original=structuredClone(d),r=compareTask(d,2025,'1-0',120);near(r.before.base,3.08);near(r.after.base,3.8);near(r.enterpriseBefore.base,77.58);near(r.enterpriseAfter.base,78.3);near(r.departmentDelta,.72);near(r.enterpriseDelta,.72);assert.deepEqual(d,original)});
+test('적용월 이전 전망은 같고 이후 차이만 누적',()=>{const r=compareTask(model(),2025,'1-0',120);near(r.after.baseLine[8],r.before.baseLine[8]);near(r.after.baseLine[9]-r.before.baseLine[9],.24);assert.deepEqual(r.after.actualLine,r.before.actualLine)});
+test('되돌림·부진·목표 초과 성과도 일관되게 비교',()=>{near(compareTask(model(),2025,'1-0',112).departmentDelta,0);near(compareTask(model(),2025,'1-0',104).departmentDelta,-.72);near(compareTask(model(),2025,'1-0',130).departmentDelta,1.62)});
+test('지원 과제는 성과 변경에도 합산 제외',()=>{const r=compareTask(model(),2025,'1-1',100000);near(r.departmentDelta,0);near(r.enterpriseDelta,0);assert.match(r.after.excludedEffects[0].reason,/지원/)});
+test('잘못된 입력·미연결 과제는 차단하고 미입력 연도는 대기',()=>{for(const v of ['',null,'nope',Infinity])assert.throws(()=>compareTask(model(),2025,'1-0',v));assert.throws(()=>compareTask(model(),2025,'missing',120));assert.equal(compareTask(model(),2026,'1-0',120).departmentDelta,null)});

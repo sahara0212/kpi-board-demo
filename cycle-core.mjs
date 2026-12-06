@@ -1,4 +1,4 @@
-import {validateOutcome} from './outcome-core.mjs?v=20261206-outcomes2';
+import {validateOutcome} from './outcome-core.mjs?v=20261206-simulator1';
 export const day=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 export const numberOrNull=v=>v===''||v===undefined||v===null?null:Number(v);
 export function assess(task,asOf){const progress=task.status==='완료'?100:numberOrNull(task.progress),planned=numberOrNull(task.plannedProgress),gap=progress===null||planned===null?null:progress-planned;const overdue=!!task.due&&task.due<asOf&&task.status!=='완료';const delayed=overdue||(gap!==null&&gap< -10)||task.status==='차단';const urgent=!!task.decision&&task.urgency==='긴급'&&task.decisionStatus!=='처리 완료';const replan=!!task.baselineDue&&!!task.due&&task.baselineDue!==task.due;return {progress,planned,gap,overdue,delayed,urgent,replan,incomplete:!task.owner||!task.collaborators||!task.due,resourceNeeded:!!task.resource&&task.resourceStatus!=='지원 완료'}}

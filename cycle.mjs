@@ -1,8 +1,8 @@
-import {sampleOutcome} from './outcome-samples.mjs?v=20261206-outcomes2';
-import {calculateOutcome} from './outcome-core.mjs?v=20261206-outcomes2';
-import {renderPhaseVisuals} from './phase-visuals.mjs?v=20261206-outcomes2';
-import {METRICS,CHANNELS,project,scenarioEffects,validate} from './forecast-core.mjs?v=20261206-outcomes2';
-import {assess,aggregate,validateTask} from './cycle-core.mjs?v=20261206-outcomes2';
+import {sampleOutcome} from './outcome-samples.mjs?v=20261206-simulator1';
+import {calculateOutcome} from './outcome-core.mjs?v=20261206-simulator1';
+import {renderPhaseVisuals} from './phase-visuals.mjs?v=20261206-simulator1';
+import {METRICS,CHANNELS,project,scenarioEffects,validate} from './forecast-core.mjs?v=20261206-simulator1';
+import {assess,aggregate,validateTask} from './cycle-core.mjs?v=20261206-simulator1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),txt=e=>e?.textContent.trim()||'',fmt=n=>n===null||!Number.isFinite(n)?'—':n.toLocaleString('ko-KR',{maximumFractionDigits:1}),today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}),KEY='kpi-cycle-simulation-v1';
 const sections=[...document.querySelectorAll('#stage-do .do-section')],plans=[...document.querySelectorAll('#stage-plan .accordion')];
 const tasks=sections.flatMap((section,issue)=>{const rows=[...section.querySelectorAll('.do-plan-table tbody tr')],panes=[...section.querySelectorAll('.do-tab-pane')],tabs=[...section.querySelectorAll('.do-tab-btn')];return panes.flatMap((pane,j)=>[...pane.querySelectorAll('.do-plan-table tbody tr')].map(row=>({id:issue+'-'+rows.indexOf(row),issue,index:rows.indexOf(row),dept:txt(tabs[j]).replace(/\s*✓.*$/,''),title:txt(row.cells[0]),output:txt(row.cells[1]),kpi:txt(row.cells[2])}))) });
@@ -37,7 +37,7 @@ function render(){const ts=list(),values=ts.map(value),sum=aggregate(values,asOf
  renderPhaseVisuals({hosts,tasks:ts.map(t=>({...t,...value(t),planIndex:t.issue})),data:d,year:analysisYear,asOf,openTask:id=>edit(tasks.find(t=>t.id===id))});window.dispatchEvent(new Event('kpi-outcomes-updated'));
 }
 function actions(){return tasks.map(t=>({...t,...value(t),planIndex:t.issue,sourceMode:mode}))}
-window.kpiCycle={actions,mode:()=>mode,openTask:id=>{const t=tasks.find(t=>t.id===id);if(t)edit(t)},setMode:next=>{if(!['sample','actual'].includes(next))return;mode=next;asOf=next==='sample'?'2025-09-30':today();try{localStorage.setItem('kpi-cycle-view-v1',JSON.stringify({mode,asOf,filter,analysisYear}))}catch{}render()}};
+window.kpiCycle={actions,exampleActions:()=>tasks.map(t=>({...t,...samples[t.id],planIndex:t.issue,sourceMode:'sample'})),mode:()=>mode,openTask:id=>{const t=tasks.find(t=>t.id===id);if(t)edit(t)},setMode:next=>{if(!['sample','actual'].includes(next))return;mode=next;asOf=next==='sample'?'2025-09-30':today();try{localStorage.setItem('kpi-cycle-view-v1',JSON.stringify({mode,asOf,filter,analysisYear}))}catch{}render()}};
 function field(n,l,v='',type='text'){return `<label>${l}<input name="${n}" type="${type}" value="${esc(v)}" ${type==='number'?'min="0" max="100" step="1"':'maxlength="1000"'}></label>`}
 function area(n,l,v=''){return `<label>${l}<textarea name="${n}" maxlength="3000">${esc(v)}</textarea></label>`}
 function select(n,l,opts,v){return `<label>${l}<select name="${n}" aria-label="${l}">${opts.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></label>`}
