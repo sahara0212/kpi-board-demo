@@ -1,5 +1,5 @@
-import {METRICS,CHANNELS,project,scenarioEffects,validate} from './forecast-core.mjs';
-import {assess,aggregate,validateTask} from './cycle-core.mjs';
+import {METRICS,CHANNELS,project,scenarioEffects,validate} from './forecast-core.mjs?v=20261206-cycle3';
+import {assess,aggregate,validateTask} from './cycle-core.mjs?v=20261206-cycle3';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),txt=e=>e?.textContent.trim()||'',fmt=n=>n===null||!Number.isFinite(n)?'—':n.toLocaleString('ko-KR',{maximumFractionDigits:1}),today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}),KEY='kpi-cycle-simulation-v1';
 const sections=[...document.querySelectorAll('#stage-do .do-section')],plans=[...document.querySelectorAll('#stage-plan .accordion')];
 const tasks=sections.flatMap((section,issue)=>{const rows=[...section.querySelectorAll('.do-plan-table tbody tr')],panes=[...section.querySelectorAll('.do-tab-pane')],tabs=[...section.querySelectorAll('.do-tab-btn')];return panes.flatMap((pane,j)=>[...pane.querySelectorAll('.do-plan-table tbody tr')].map(row=>({id:issue+'-'+rows.indexOf(row),issue,index:rows.indexOf(row),dept:txt(tabs[j]).replace(/\s*✓.*$/,''),title:txt(row.cells[0]),output:txt(row.cells[1]),kpi:txt(row.cells[2])}))) });

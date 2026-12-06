@@ -1,4 +1,4 @@
-import {METRICS,CHANNELS,TARGET_NOTES,scenarioEffects,config,observations,project,series,target,targetOrigin,validate,monthValid} from './forecast-core.mjs';
+import {METRICS,CHANNELS,TARGET_NOTES,scenarioEffects,config,observations,project,series,target,targetOrigin,validate,monthValid} from './forecast-core.mjs?v=20261206-cycle3';
 const root=document.querySelector('#forecast-root'),panel=document.querySelector('#stage-forecast'),KEY='kpi-forecast-assumptions-v1',DETAILS='kpi-original-details-v1',esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=x=>x===null||!Number.isFinite(x)?'—':x.toLocaleString('ko-KR',{maximumFractionDigits:2}),now=()=>new Date().toISOString();
 let data={version:1,years:{}},year=2025,dept='전사',scenario='base',charts=[];
 let storageIssue='';try{const d=localStorage.getItem(KEY);if(d)data=validate(JSON.parse(d))}catch{storageIssue='저장한 전망 자료를 읽지 못했습니다. 백업을 확인해주세요. 기존 저장값은 아직 변경하지 않았습니다.'}
