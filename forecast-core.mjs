@@ -1,4 +1,4 @@
-import {actionEffects,impactAt} from './outcome-core.mjs?v=20261206-simulator1';
+import {actionEffects,impactAt} from './outcome-core.mjs?v=20261206-multiscenario1';
 export const METRICS=[
 {id:'profit',name:'당기순이익',unit:'십억원',kind:'flow',actual:164.3,dept:'재무본부',source:'SEE · 전사 KPI · 2025년 상반기'},
 {id:'cmip',name:'전사 CMIP',unit:'십억원',kind:'flow',actual:37.8,dept:'전사',source:'SEE · 전사 KPI · 2025년 상반기'},

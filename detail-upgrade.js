@@ -33,6 +33,7 @@ const priorPaint=paint;paint=function(){priorPaint();visuals()};
 const excel=document.createElement('a');excel.className='detail-btn';excel.textContent='KB 엑셀 작업본 · 이 Mac에서 열기';excel.href='http://127.0.0.1:8940';excel.target='_blank';excel.rel='noreferrer';tools.insertBefore(excel,document.querySelector('#detail-status'));
 
 window.kpiDetails={read:()=>structuredClone(data),updateTask:(i,n,t)=>save(()=>{data.issues[i]??={};data.issues[i].tasks??={};data.issues[i].tasks[n]={...t,at:new Date().toISOString()}})};
+window.addEventListener('storage',e=>{if(e.key!==key)return;try{data=e.newValue?valid(JSON.parse(e.newValue)):{version:1,issues:{}};paint();window.dispatchEvent(new Event('kpi-details-updated'))}catch{status('다른 탭의 기록을 읽지 못했습니다. 기존 화면은 유지했습니다.')}});
 paint();
 document.querySelector('#detail-export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='KPI-원시안-추가기록.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 document.querySelector('#detail-import-btn').onclick=()=>document.querySelector('#detail-import').click();document.querySelector('#detail-import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2000000)throw Error('2MB 이하 백업을 선택하세요.');const d=valid(JSON.parse(await f.text()));edit('추가 기록 복원','<p>현재 브라우저의 추가 기록을 백업으로 교체합니다. 원자료는 그대로 유지됩니다. 필요한 기록은 먼저 백업하세요.</p>',()=>save(()=>{data=d}))}catch(e){status(e.message)}e.target.value=''};

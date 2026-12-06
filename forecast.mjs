@@ -1,5 +1,5 @@
-import {calculateOutcome,actionEffects} from './outcome-core.mjs?v=20261206-simulator1';
-import {METRICS,CHANNELS,TARGET_NOTES,scenarioEffects,config,observations,project,series,target,targetOrigin,validate,monthValid} from './forecast-core.mjs?v=20261206-simulator1';
+import {calculateOutcome,actionEffects} from './outcome-core.mjs?v=20261206-multiscenario1';
+import {METRICS,CHANNELS,TARGET_NOTES,scenarioEffects,config,observations,project,series,target,targetOrigin,validate,monthValid} from './forecast-core.mjs?v=20261206-multiscenario1';
 const root=document.querySelector('#forecast-root'),panel=document.querySelector('#stage-forecast'),KEY='kpi-forecast-assumptions-v1',DETAILS='kpi-original-details-v1',esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=x=>x===null||!Number.isFinite(x)?'—':x.toLocaleString('ko-KR',{maximumFractionDigits:2}),now=()=>new Date().toISOString();
 let data={version:1,years:{}},year=2025,dept='전사',scenario='base',charts=[];
 let bridgeMetric='cmip';function model(){return {...data,actions:window.kpiCycle?.actions()||[]}}

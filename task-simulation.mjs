@@ -1,6 +1,6 @@
-import {compareTask} from './task-simulation-core.mjs?v=20261206-simulator1';
-import {calculateOutcome} from './outcome-core.mjs?v=20261206-simulator1';
-import {validate} from './forecast-core.mjs?v=20261206-simulator1';
+import {compareTask} from './task-simulation-core.mjs?v=20261206-multiscenario1';
+import {calculateOutcome} from './outcome-core.mjs?v=20261206-multiscenario1';
+import {validate} from './forecast-core.mjs?v=20261206-multiscenario1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=n=>Number.isFinite(n)?n.toLocaleString('ko-KR',{maximumFractionDigits:2}):'—';
 const host=document.createElement('section');host.id='task-simulator';host.className='forecast-section task-simulator';document.querySelector('#forecast-root').insertBefore(host,document.querySelector('#forecast-body'));
 let source='example',taskId='1-0',value='112',plot='levels',charts=[],result=null;

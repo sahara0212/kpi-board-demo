@@ -1,5 +1,5 @@
-import {METRICS,project} from './forecast-core.mjs?v=20261206-simulator1';
-import {calculateOutcome} from './outcome-core.mjs?v=20261206-simulator1';
+import {METRICS,project} from './forecast-core.mjs?v=20261206-multiscenario1';
+import {calculateOutcome} from './outcome-core.mjs?v=20261206-multiscenario1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=x=>Number.isFinite(x)?x.toLocaleString('ko-KR',{maximumFractionDigits:2}):'—';
 let charts=[],checkMetric='dm';
 const settings={responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}}},scales:{x:{ticks:{font:{size:10}}},y:{ticks:{font:{size:10}}}}};
