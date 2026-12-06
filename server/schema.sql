@@ -35,7 +35,11 @@ declare who uuid:=auth.uid(); current_row public.kpi_documents;
 begin
  if who is null or coalesce(((select auth.jwt())->>'is_anonymous')::boolean,false) then raise exception 'KPI_LOGIN_REQUIRED' using errcode='42501'; end if;
  if p_expected_revision<0 or p_expected_revision is null then raise exception 'KPI_REVISION_REQUIRED'; end if;
- select * into current_row from public.kpi_documents where owner_id=who and kind=p_kind and document_id=p_id for update;
+ if p_kind='scenario' then
+  select * into current_row from public.kpi_documents where owner_id=who and kind=p_kind and document_id=p_id;
+ else
+  select * into current_row from public.kpi_documents where owner_id=who and kind=p_kind and document_id=p_id for update;
+ end if;
  if found then
   if current_row.payload=p_payload then return next current_row; return; end if;
   if current_row.kind='scenario' or current_row.revision<>p_expected_revision then raise exception 'KPI_CONFLICT' using detail=p_kind||':'||p_id; end if;
