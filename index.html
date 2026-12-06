@@ -596,6 +596,7 @@ body{
 .font-bold{font-weight:700}
 </style>
 <link rel="stylesheet" href="detail-upgrade.css">
+<link rel="stylesheet" href="forecast.css">
 </head>
 <body>
 
@@ -633,6 +634,7 @@ body{
   <button class="nav-btn" onclick="switchStage('check',this)" data-stage="check">
     <span class="stage-dot" style="background:#059669"></span>CHECK &nbsp;점검·피드백
   </button>
+  <button class="nav-btn" onclick="switchStage('forecast',this)" data-stage="forecast"><span class="stage-dot" style="background:#0E7490"></span>전망·전사/본부</button>
 </nav>
 
 <main class="main">
@@ -1290,6 +1292,7 @@ body{
 
 </div><!-- /stage-check -->
 
+<div id="stage-forecast" class="stage-panel"><div id="forecast-root"></div></div>
 </main>
 
 <script>
@@ -1410,5 +1413,6 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="detail-upgrade.js" defer></script>
+<script type="module" src="forecast.mjs"></script>
 </body>
 </html>
